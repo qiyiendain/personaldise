@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SBTI 第二阶段 30题标准版</title>
+  <style>
+    :root{
+      --bg:#f6f1e9;
+      --card:#fffdf9;
+      --ink:#1f1c18;
+      --muted:#756f68;
+      --line:#e5ddd2;
+      --dark:#1f1c18;
+      --soft:#f1ebe2;
+      --accent:#8b2f2f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, #f4dfc7 0, transparent 32%),
+        linear-gradient(180deg,#fbf7f0,#f2ece3);
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:16px}
+    .brand small{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+    .brand h1{margin:0;font-size:28px;letter-spacing:-.03em}
+    .btn{
+      border:0;border-radius:999px;padding:12px 20px;background:var(--dark);color:white;
+      font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+    .btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .card{
+      background:rgba(255,253,249,.9);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:26px;
+      box-shadow:0 8px 28px rgba(40,30,20,.06);
+      backdrop-filter: blur(8px);
+    }
+    .hero h2{font-size:48px;line-height:1.05;margin:14px 0 16px;letter-spacing:-.05em}
+    .hero p{font-size:18px;line-height:1.8;color:var(--muted);max-width:720px}
+    .badge{display:inline-flex;background:var(--soft);border-radius:999px;padding:8px 12px;color:#655e56;font-size:14px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+    .feature{background:#f6f1e9;border-radius:20px;padding:18px}
+    .feature b{display:block;margin-bottom:6px}
+    .feature span{font-size:13px;color:var(--muted);line-height:1.5}
+    .preview{background:var(--dark);color:#fff;border-radius:28px;padding:24px;margin-top:12px}
+    .preview small{color:#cfc8bf}
+    .preview h3{font-size:24px;margin:22px 0 12px}
+    .preview p{color:#d6d0c8;line-height:1.7}
+    .hidden{display:none!important}
+    .section-title{color:var(--muted);font-size:14px;font-weight:600;margin-bottom:8px}
+    .page-title{font-size:32px;margin:0 0 8px;letter-spacing:-.04em}
+    .sub{color:var(--muted);line-height:1.7;margin:0 0 20px}
+    .tag-group{margin:22px 0}
+    .tag-group h3{font-size:15px;color:var(--muted);margin:0 0 10px}
+    .tags{display:flex;flex-wrap:wrap;gap:9px}
+    .pill{
+      border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;
+      cursor:pointer;color:#5e5751;font-size:14px;transition:.16s
+    }
+    .pill:hover{border-color:#999}
+    .pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+    .pill.disabled{opacity:.4;cursor:not-allowed}
+    .nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+    .progress{height:8px;background:#eee6dc;border-radius:999px;overflow:hidden;margin-bottom:22px}
+    .bar{height:100%;background:var(--dark);width:0;transition:.25s}
+    .qbox{background:#f6f1e9;border-radius:24px;padding:22px;margin-bottom:16px}
+    .qbox h2{margin:6px 0 8px;font-size:26px;line-height:1.3}
+    .qbox p{margin:0;color:var(--muted)}
+    .option{
+      border:1px solid var(--line);background:white;border-radius:20px;padding:16px;margin:10px 0;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+    }
+    .option.main{background:var(--dark);color:white;border-color:var(--dark)}
+    .option.also{background:#f7f3ed;border-color:#b5aa9d}
+    .opt-left{display:flex;gap:12px;align-items:flex-start;line-height:1.6}
+    .letter{
+      min-width:28px;height:28px;border-radius:50%;background:#f0e9df;color:#766d63;
+      display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px
+    }
+    .main .letter{background:white;color:var(--dark)}
+    .mini-btn{
+      border:0;border-radius:999px;padding:7px 11px;background:#f0e9df;color:#5e5751;cursor:pointer;white-space:nowrap
+    }
+    .main .mini-btn{background:white;color:var(--dark)}
+    .also .mini-btn.selected, .mini-btn.selected{background:var(--dark);color:#fff}
+    .report-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px}
+    .dark-card{background:var(--dark);color:white;border-radius:28px;padding:24px}
+    .dark-card small{color:#ccc4bb}
+    .dark-card h2{font-size:32px;margin:8px 0 10px}
+    .dark-card p{color:#d6d0c8;line-height:1.75}
+    .chip{display:inline-block;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.1);font-size:13px;margin:2px}
+    .soft{background:#f6f1e9;border-radius:24px;padding:20px;margin-top:14px}
+    .soft h3{margin:0 0 10px}
+    .soft p{color:var(--muted);line-height:1.7;margin:0}
+    .score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .score{background:#f6f1e9;border-radius:18px;padding:14px}
+    .score-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+    .choice-card{
+      display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;
+      border-radius:20px;padding:18px;margin:10px 0;cursor:pointer
+    }
+    .choice-card.dark{background:var(--dark);color:white;border-color:var(--dark)}
+    .choice-card b{display:block;margin-bottom:5px}
+    .choice-card span{font-size:14px;color:var(--muted);line-height:1.5}
+    .choice-card.dark span{color:#d6d0c8}
+    .public-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .public-item{
+      border:1px solid var(--line);background:white;border-radius:18px;padding:15px;
+      cursor:pointer;display:flex;justify-content:space-between;gap:10px
+    }
+    .public-item.active{background:var(--dark);color:white;border-color:var(--dark)}
+    @media (max-width:850px){
+      .grid,.report-grid{grid-template-columns:1fr}
+      .features,.score-grid,.public-grid{grid-template-columns:1fr}
+      .hero h2{font-size:38px}
+      header{align-items:flex-start;flex-direction:column}
+      .option{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <small>底色｜校园关系适配实验室</small>
+        <h1>SBTI 第二阶段 30题标准版</h1>
+      </div>
+      <button class="btn secondary" onclick="resetAll()">重新开始</button>
+    </header>
+
+    <main id="home" class="screen">
+      <div class="grid">
+        <section class="card hero">
+          <span class="badge">✨ 30 题标准版｜正式匹配前测试</span>
+          <h2>生成你的关系底色与类型适配卡。</h2>
+          <p>这一版用于正式活动匹配：30 道题，支持“最像我 + 也像我”，生成关系底色、深度底色、类型适配卡和进入匹配池前的公开摘要。</p>
+          <div class="features">
+            <div class="feature"><b>三阶段</b><span>身份翻译、关系需求、深度底色。</span></div>
+            <div class="feature"><b>双出口</b><span>先出报告，再二次确认匹配。</span></div>
+            <div class="feature"><b>可控公开</b><span>原始答案不展示给匹配对象。</span></div>
+          </div>
+          <button class="btn" onclick="show('tags')">开始测试 →</button>
+        </section>
+        <section class="card">
+          <div class="section-title">结果预览</div>
+          <div class="preview">
+            <small>你的 SBTI</small>
+            <h3>独处充电型刺猬 × 慢热观察型猫头鹰</h3>
+            <p>你不是不想靠近，只是不喜欢被关系推着走。适合低压力、稳定表达、尊重边界的人。</p>
+          </div>
+          <div class="soft">
+            <h3>双人匹配卡会显示什么？</h3>
+            <p>只显示双方同频点、可能差异和今日话题，不显示原始答案和开放题原文。</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="tags" class="screen hidden">
+      <section class="card">
+        <div class="section-title">第一阶段｜身份碎片层</div>
+        <h2 class="page-title">先选 3-10 个最近像你的标签</h2>
+        <p class="sub">标签不会直接判定好坏，只会被系统翻译成更容易被理解的关系状态。建议选 3-10 个，选多了也可以取消。</p>
+        <div id="tagContainer"></div>
+        <div class="nav">
+          <button class="btn secondary" onclick="show('home')">← 返回</button>
+          <button id="tagNext" class="btn" onclick="startTest()" disabled>进入底层翻译 →</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="test" class="screen hidden">
+      <section class="card">
+        <div class="section-title"><span id="qStage"></span>｜<span id="qCount"></span></div>
+        <div class="progress"><div id="progressBar" class="bar"></div></div>
+        <div class="qbox">
+          <div class="section-title" id="qTitle"></div>
+          <h2 id="qText"></h2>
+          <p>请选择一个“最像我”，还可以选择 0-2 个“也有点像我”。</p>
+        </div>
+        <div id="options"></div>
+        <div class="nav">
+          <button class="btn secondary" onclick="prevQuestion()">← 上一步</button>
+          <button id="qNext" class="btn" onclick="nextQuestion()" disabled>下一题 →</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="report" class="screen hidden">
+      <div class="report-grid">
+        <section class="card">
+          <div class="section-title">你的关系底色卡</div>
+          <div class="dark-card">
+            <small>你的 SBTI</small>
+            <h2 id="resultName"></h2>
+            <div id="resultPair"></div>
+            <p id="resultDesc"></p>
+          </div>
+          <div class="soft">
+            <h3>你的身份碎片</h3>
+            <div id="selectedTagsView"></div>
+          </div>
+          <div class="soft">
+            <h3>深度底色摘要</h3>
+            <p id="deepText"></p>
+            <p style="margin-top:10px">你更适合能尊重复杂感受、愿意共同体验世界、不会把你的深度表达当成负担的人。</p>
+          </div>
+          <div class="soft">
+            <h3>适合你的关系画像</h3>
+            <p id="suitableText"></p>
+          </div>
+          <div class="soft">
+            <h3>容易消耗你的关系</h3>
+            <p id="avoidText"></p>
+          </div>
+          <div class="soft">
+            <h3>更容易开始的相处方式</h3>
+            <p id="howText"></p>
+          </div>
+          <div class="soft">
+            <h3>你的类型适配卡</h3>
+            <div id="compatCards"></div>
+          </div>
+          <div class="soft">
+            <h3>给这个底色的相处建议</h3>
+            <p id="selfAdvice"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">匹配参数预览</div>
+          <div id="scoreGrid" class="score-grid"></div>
+          <div class="soft">
+            <h3>🔒 双出口确认</h3>
+            <p>测试是给自己的，匹配需要二次同意。你的原始答案不会展示给任何人。</p>
+            <button class="choice-card" onclick="finishSelf()">
+              <b>只查看我的底色报告</b>
+              <span>不进入匹配池，可以保存结果后离开。</span>
+            </button>
+            <button class="choice-card dark" onclick="showConsent()">
+              <b>加入本期同频匹配</b>
+              <span>选择公开范围后，进入七天同频计划。</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="consent" class="screen hidden">
+      <section class="card">
+        <div class="section-title">匹配前确认</div>
+        <h2 class="page-title">选择你愿意公开的内容</h2>
+        <p class="sub">原始答案、开放题原文、联系方式默认不公开。匹配对象只会看到你主动允许展示的摘要。</p>
+        <div id="publicGrid" class="public-grid"></div>
+        <div class="soft">
+          <h3>用于匹配的公开摘要预览</h3>
+          <p id="publicPreview"></p>
+        </div>
+        <div class="nav">
+          <button class="btn secondary" onclick="show('report')">← 返回报告</button>
+          <button class="btn" onclick="finishMatch()">确认进入匹配 →</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="final" class="screen hidden">
+      <div class="grid">
+        <section class="card">
+          <span class="badge" id="finalBadge"></span>
+          <h2 class="page-title" id="finalTitle" style="margin-top:14px"></h2>
+          <p class="sub" id="finalText"></p>
+          <div class="soft">
+            <h3>你的底色一句话</h3>
+            <p>你不是被一个标签概括的人，而是更适合被慢慢读懂的人。底色不分好坏，表达方式可以被优化。</p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="section-title">双人匹配卡预览</div>
+          <div class="soft">
+            <h3>七天同频计划｜你们的匹配卡</h3>
+            <p><b>你们的同频点：</b>你们都不太喜欢强推关系，更适合从舒服的聊天和稳定的日常开始靠近。</p>
+            <p><b>可能需要注意：</b>A 更需要及时回应，B 更需要独处空间。建议提前约定聊天频率，不要用“秒回”判断在不在意。</p>
+            <p><b>今日话题：</b>你觉得一段关系里，最让你安心的细节是什么？</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const identityGroups = [
+      { title:"当前状态", tags:["考研中","竞赛人","实习中","课很多","夜猫子","最近有点累","想搞钱","毕设/论文中"] },
+      { title:"兴趣圈层", tags:["追星","游戏党","二次元","健身","摄影","音乐/Livehouse","电影党","旅游党","小说/网文"] },
+      { title:"社交状态", tags:["慢热","话痨","社恐","熟人面前疯","不爱主动","回消息看心情","喜欢分享日常","不喜欢被打扰"] },
+      { title:"关系态度", tags:["想认真恋爱","先从朋友做起","不想太快确定关系","恋爱经验少","容易上头","慢慢观察","不喜欢暧昧拉扯","很看重边界","喜欢稳定陪伴","更喜欢自由空间"] },
+      { title:"搞怪自嘲", tags:["宿舍躺平人","恋爱电量不足","嘴硬心软","表面随缘","暗中观察","精神状态良好但不多","间歇性上进","长期性想躺"] }
+    ];
+    const dims = ["R","S","P","C","G","W","E","A","M","L","K","D","X","N"];
+    const label = {R:"回应需求",S:"空间需求",P:"推进速度",C:"冲突沟通",G:"成长驱动",W:"稳定陪伴",E:"新鲜体验",A:"表达主动",M:"宏大体验",L:"层次结构",K:"共鸣协作",D:"日常细节",X:"自我反思",N:"生命意义"};
+    const questions = [
+      {stage:"身份状态翻译", title:"忙碌阶段的关系", text:"如果你最近处在一个很忙的阶段，你更希望对方怎么理解你？", options:[
+        ["我可能没法高频聊天，但希望对方相信我不是冷淡",{S:2,W:1}],
+        ["我希望对方能提醒我休息，给我一点稳定陪伴",{R:1,W:2}],
+        ["我需要对方别打乱我的节奏，轻松相处就好",{S:2}],
+        ["如果关系很重要，我也愿意挤出固定时间",{W:1,A:1,R:1}]
+      ]},
+      {stage:"身份状态翻译", title:"对方也很忙时", text:"如果对方也正处在考研、实习、竞赛或其他忙碌阶段，你会？", options:[
+        ["可以理解，忙的时候更要互相支持",{G:1,W:1}],
+        ["能接受，但希望至少有固定联系",{R:2,W:1}],
+        ["不太适合，我会觉得两个人都太累",{W:1,R:1}],
+        ["要看对方有没有提前说明和安排",{C:1,R:1}]
+      ]},
+      {stage:"身份状态翻译", title:"重要兴趣", text:"如果你有一个别人不一定理解、但对你很重要的兴趣，你更希望伴侣？", options:[
+        ["不一定参与，但至少尊重",{S:1,W:1}],
+        ["愿意听我分享一点，我会很开心",{R:1,A:1}],
+        ["最好能一起参与，这样更有共同话题",{E:2,W:1,K:1}],
+        ["各玩各的就好，不用互相进入圈子",{S:2}]
+      ]},
+      {stage:"身份状态翻译", title:"对方有很投入的兴趣圈", text:"如果对方有一个很投入的兴趣圈层，你更能接受哪种状态？", options:[
+        ["可以理解，每个人都需要精神寄托",{S:1,W:1}],
+        ["可以接受，但不希望影响现实相处和金钱安排",{C:1,W:1}],
+        ["我希望稍微了解，不然会觉得离他的世界很远",{R:1,A:1,K:1}],
+        ["不太能接受，我会担心自己被排在很后面",{R:2}]
+      ]},
+      {stage:"身份状态翻译", title:"刚认识的人很热情", text:"刚认识没多久的人每天都找你聊天，你更可能？", options:[
+        ["如果聊得来，我会觉得挺好",{R:1,A:1}],
+        ["有点压力，希望节奏慢一点",{S:2,P:-1}],
+        ["会观察对方是不是太依赖",{S:1,C:1}],
+        ["看内容，有意思就聊，没意思就淡",{E:1,S:1}]
+      ]},
+      {stage:"身份状态翻译", title:"靠近速度", text:"你更舒服的靠近方式是？", options:[
+        ["聊得来就自然推进，不用想太多",{P:2,E:1}],
+        ["先稳定聊一段时间，再慢慢靠近",{W:1,P:-1}],
+        ["先做朋友，确认舒服后再说",{S:1,W:1}],
+        ["如果对方太快推进，我会下意识后退",{S:2,P:-1}]
+      ]},
+
+      {stage:"关系需求", title:"心动入口", text:"你对一个人产生兴趣，通常最先来自？", options:[
+        ["外形和气质让我想了解",{E:1}],
+        ["说话方式让我觉得舒服",{W:1}],
+        ["做事状态让我欣赏",{G:1}],
+        ["某个细节让我觉得被触动",{R:1,D:1}]
+      ]},
+      {stage:"关系需求", title:"消息没回", text:"你在意的人一整天没怎么回你，只在晚上说“今天有点累”。你更接近？", options:[
+        ["可以理解，但希望下次提前说一声",{R:2}],
+        ["会有点失落，但不太想表现出来",{R:1,A:-1}],
+        ["会直接问清楚，是忙还是不想聊",{R:2,C:1,A:1}],
+        ["基本没事，我也不喜欢一直报备",{S:2}]
+      ]},
+      {stage:"关系需求", title:"理想的一周相处状态", text:"你更喜欢哪种一周相处状态？", options:[
+        ["经常分享日常，哪怕只是小事",{R:2,W:1}],
+        ["有固定见面或聊天时间就够",{W:2}],
+        ["各忙各的，但需要时一定在",{S:1,W:1}],
+        ["不太喜欢被固定频率绑定",{S:2}]
+      ]},
+      {stage:"关系需求", title:"有点不愉快", text:"两个人有点矛盾，你更舒服的方式是？", options:[
+        ["当下说清楚，不想拖",{C:2,A:1}],
+        ["先冷静一下，晚点再谈",{S:1,C:-1}],
+        ["先缓和气氛，再慢慢解释",{W:1,C:1}],
+        ["看对方态度，再决定怎么回应",{R:1,A:-1}]
+      ]},
+      {stage:"关系需求", title:"表达在意", text:"你更习惯怎样表达在意？", options:[
+        ["直接说出来",{A:2,C:1}],
+        ["通过行动和照顾",{W:1}],
+        ["花时间陪伴",{W:2,R:1}],
+        ["默默记住细节",{R:1,A:-1,D:1}]
+      ]},
+      {stage:"关系需求", title:"公开关系", text:"如果两个人互相有好感，你觉得什么时候适合明确关系？", options:[
+        ["感觉到了就可以，不必拖太久",{P:2,A:1}],
+        ["至少要稳定了解一段时间",{W:1,P:-1}],
+        ["要确认价值观和生活节奏合适",{G:1,W:1}],
+        ["顺其自然，不想被关系定义推着走",{S:2,P:-1}]
+      ]},
+
+      {stage:"价值排序", title:"稳定和成长", text:"你更希望未来几年的生活状态是？", options:[
+        ["慢慢变好，但不想把自己逼太紧",{W:1,G:1}],
+        ["稳定舒服最重要，别总被比较推着走",{W:2,S:1}],
+        ["要有清楚目标，不然会焦虑",{G:2}],
+        ["看阶段，有时候冲一冲，有时候躺一躺",{E:1,S:1}]
+      ]},
+      {stage:"价值排序", title:"对方很优秀但很忙", text:"如果一个人很优秀，但经常忙到没法稳定聊天，你会？", options:[
+        ["能接受，优秀的人本来就忙",{G:1,S:1}],
+        ["可以理解，但不能长期缺少回应",{R:2}],
+        ["不太适合我，我需要稳定陪伴",{W:2,R:1}],
+        ["看他是否愿意提前说明和安排时间",{R:1,C:1}]
+      ]},
+      {stage:"价值排序", title:"对方很稳定但不太上进", text:"如果一个人情绪稳定、很会陪伴，但没有很强事业心，你会？", options:[
+        ["可以接受，舒服稳定很重要",{W:2}],
+        ["要看他有没有基本规划",{G:1,W:1}],
+        ["可能不太行，我会在意成长性",{G:2}],
+        ["如果生活态度认真，就不算问题",{W:1,G:1}]
+      ]},
+      {stage:"价值排序", title:"对方很有趣但不稳定", text:"如果一个人很有趣、很有吸引力，但状态有点飘，你会？", options:[
+        ["会被吸引，先相处看看",{E:2,P:1}],
+        ["喜欢可以，但长期会担心",{E:1,W:1}],
+        ["不太适合我，我需要稳定感",{W:2,R:1}],
+        ["如果他愿意说明边界和目标，可以接受",{C:1,W:1}]
+      ]},
+      {stage:"价值排序", title:"关系像什么", text:"你更希望一段关系像哪一种？", options:[
+        ["一起变好，彼此推动",{G:2}],
+        ["相处放松，彼此安放",{S:1,W:1}],
+        ["保持新鲜，一起体验生活",{E:2}],
+        ["稳定陪伴，把日子过踏实",{W:2}]
+      ]},
+      {stage:"价值排序", title:"关系消耗", text:"你最不能接受哪种关系消耗？", options:[
+        ["一直猜对方到底什么意思",{R:2,C:1}],
+        ["对方太黏，自己没有空间",{S:2}],
+        ["两个人没有共同方向，越来越散",{G:2,W:1}],
+        ["每天都很平淡，没有新鲜感",{E:2}]
+      ]},
+
+      {stage:"适配边界", title:"如果关系里需要做一点调整", text:"如果你们相处方式有点不合，你更能接受哪种调整？", options:[
+        ["约定固定聊天或见面时间",{R:1,W:1}],
+        ["约定各自独处时不被打扰",{S:2}],
+        ["约定有矛盾时先暂停，但必须回来聊",{C:2,W:1}],
+        ["约定一起做一些新鲜的事，别让关系太闷",{E:2}]
+      ]},
+      {stage:"适配边界", title:"关系里的自由", text:"你更能接受哪种“自由”？", options:[
+        ["彼此有自己的生活，但重要事情会说清楚",{S:1,C:1}],
+        ["不需要事事汇报，成年人应该互相信任",{S:2}],
+        ["自由可以，但不能让对方长期没有安全感",{R:1,W:1}],
+        ["两个人可以有很多共同安排，也可以各自独处",{S:1,W:1}]
+      ]},
+      {stage:"适配边界", title:"关系里的陪伴", text:"你更喜欢哪种陪伴？", options:[
+        ["高频分享日常，生活里有对方存在感",{R:2,W:1}],
+        ["低频但稳定，知道彼此一直在就行",{W:2,S:1}],
+        ["一起做事，比单纯聊天更有连接感",{K:2,G:1}],
+        ["不固定形式，舒服自然最重要",{S:1,E:1}]
+      ]},
+      {stage:"适配边界", title:"你希望对方怎么靠近你？", text:"你希望对方怎么靠近你？", options:[
+        ["稳定出现，慢慢让我安心",{W:2,R:1}],
+        ["直接表达，不要让我猜",{A:1,C:2}],
+        ["给我空间，但态度清楚",{S:2,C:1}],
+        ["带我体验新东西，让关系有生命力",{E:2}]
+      ]},
+      {stage:"适配边界", title:"你不喜欢被怎样对待？", text:"你不喜欢被怎样对待？", options:[
+        ["被冷着、晾着、一直猜",{R:2}],
+        ["被催着、逼着、马上表态",{S:2,P:-1}],
+        ["被比较、被要求变成更优秀的样子",{S:1,W:1}],
+        ["被困在重复无聊的关系里",{E:2}]
+      ]},
+      {stage:"适配边界", title:"七天后是否继续", text:"七天相处结束后，你最看重什么来决定是否继续？", options:[
+        ["有没有心动和期待",{E:2}],
+        ["聊天是否舒服自然",{W:1,A:1}],
+        ["对方是否认真稳定",{W:2,R:1}],
+        ["价值观和节奏是否合适",{G:1,S:1,W:1}]
+      ]},
+
+      {stage:"深度底色", title:"活着有点真实", text:"哪种瞬间更容易让你觉得“活着有点真实”？", options:[
+        ["在巨大自然面前，突然感觉自己很渺小",{M:2,N:1}],
+        ["和一群人配合完成一件事，节奏刚好对上",{K:2}],
+        ["一个复杂作品慢慢展开，最后形成完整结构",{L:2,X:1}],
+        ["某个日常细节突然击中你，让你安静很久",{D:2,X:1}]
+      ]},
+      {stage:"深度底色", title:"如果有一整天完全属于你", text:"你更想把它交给哪种体验？", options:[
+        ["去一个辽阔、冷峻、能让人安静下来的地方",{M:2,N:1}],
+        ["和几个人一起排练、创作、完成一个共同作品",{K:2}],
+        ["听一场完整的音乐会、看一部很有结构的电影",{L:2}],
+        ["找个安静地方，把最近的生活慢慢想清楚",{X:2}]
+      ]},
+      {stage:"深度底色", title:"被打动的原因", text:"你被一个作品或景象打动时，最常见的原因是？", options:[
+        ["它让我感到世界很大，人不只是困在眼前的小事里",{M:1,N:2}],
+        ["它让我感到某种情绪终于被说出来了",{R:1,X:1}],
+        ["它的结构、层次、推进让我觉得很完整",{L:2}],
+        ["它让我想起某个人、某段关系或某个具体时刻",{D:1,W:1}]
+      ]},
+      {stage:"深度底色", title:"共鸣是什么意思", text:"你说“想和一个人共鸣”时，更接近哪种意思？", options:[
+        ["对方能理解我没说出口的复杂感受",{X:2,R:1}],
+        ["我们一起做一件事时，节奏能自然对上",{K:2}],
+        ["我们能一起看见某件事背后的意义",{N:2,L:1}],
+        ["即使不说很多话，也能感到彼此在同一个频率",{W:1,K:1}]
+      ]},
+      {stage:"深度底色", title:"关系最怕失去什么", text:"你最怕一段关系把你变成什么样？", options:[
+        ["只剩下日常琐碎，不再有精神上的生长",{G:1,N:2}],
+        ["总是一个人在想很多，对方接不住",{X:2,R:1}],
+        ["被要求变得简单、轻松、别想太多",{X:1,L:1}],
+        ["失去自己的节奏，被关系推着走",{S:2}]
+      ]},
+      {stage:"深度底色", title:"希望对方读懂你", text:"你希望对方最能读懂你哪一部分？", options:[
+        ["我看起来平静，但其实内心有很多层想法",{X:2,L:1}],
+        ["我不是矫情，只是很多体验对我来说真的很重要",{N:1,M:1}],
+        ["我不一定热闹，但我需要真正的精神回应",{K:1,R:1,X:1}],
+        ["我有时候想得很远，不代表我不在意眼前的人",{N:1,W:1}]
+      ]}
+    ];
+    const publicOptions = ["关系底色名称","三个关键词","关系目标","兴趣标签","聊天节奏","深度底色摘要","七天互动意愿"];
+    let state = {
+      selectedTags: [], q: 0, answers: {}, scores:{}, result:null,
+      publicFields:["关系底色名称","三个关键词","关系目标","七天互动意愿"], finalMode:"self"
+    };
+
+    function show(id){
+      document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function resetAll(){
+      state = {selectedTags: [], q:0, answers:{}, scores:{}, result:null, publicFields:["关系底色名称","三个关键词","关系目标","七天互动意愿"], finalMode:"self"};
+      renderTags(); show("home");
+    }
+    function renderTags(){
+      const box = document.getElementById("tagContainer");
+      box.innerHTML = identityGroups.map(g => `
+        <div class="tag-group">
+          <h3>${g.title}</h3>
+          <div class="tags">
+            ${g.tags.map(t => `<button class="pill ${state.selectedTags.includes(t) ? "active" : ""} ${false ? "disabled" : ""}" onclick="toggleTag('${t}')">${t}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("tagNext").disabled = state.selectedTags.length < 3;
+    }
+    function toggleTag(tag){
+      if(state.selectedTags.includes(tag)) state.selectedTags = state.selectedTags.filter(t=>t!==tag);
+      else if(state.selectedTags.length<10) state.selectedTags.push(tag);
+      renderTags();
+    }
+    function startTest(){ state.q=0; renderQuestion(); show("test"); }
+    function renderQuestion(){
+      const q = questions[state.q];
+      const ans = state.answers[state.q] || {};
+      document.getElementById("qStage").innerText = q.stage;
+      document.getElementById("qCount").innerText = `${state.q+1}/${questions.length}`;
+      document.getElementById("progressBar").style.width = `${Math.round(((state.q+1)/questions.length)*100)}%`;
+      document.getElementById("qTitle").innerText = q.title;
+      document.getElementById("qText").innerText = q.text;
+      document.getElementById("options").innerHTML = q.options.map((o,i)=>{
+        const text=o[0];
+        const alsoList = Array.isArray(ans.also) ? ans.also : (ans.also !== undefined ? [ans.also] : []);
+        const cls = ans.main===i ? "main" : alsoList.includes(i) ? "also" : "";
+        return `<div class="option ${cls}">
+          <div class="opt-left"><div class="letter">${String.fromCharCode(65+i)}</div><div>${text}</div></div>
+          <div>
+            <button class="mini-btn ${ans.main===i ? "selected" : ""}" onclick="choose(${i},'main')">最像我</button>
+            <button class="mini-btn ${alsoList.includes(i) ? "selected" : ""}" onclick="choose(${i},'also')">也像我</button>
+          </div>
+        </div>`;
+      }).join("");
+      document.getElementById("qNext").disabled = ans.main === undefined;
+      document.getElementById("qNext").innerText = state.q === questions.length-1 ? "生成报告 →" : "下一题 →";
+    }
+    function choose(i,type){
+      const ans = state.answers[state.q] || {};
+      ans.also = Array.isArray(ans.also) ? ans.also : (ans.also !== undefined ? [ans.also] : []);
+
+      if(type==="main"){
+        ans.main = ans.main===i ? undefined : i;
+        ans.also = ans.also.filter(x => x !== i);
+      }else{
+        if(ans.main===i) ans.main = undefined;
+        if(ans.also.includes(i)){
+          ans.also = ans.also.filter(x => x !== i);
+        }else{
+          if(ans.also.length >= 2){
+            alert("“也像我”最多选 2 个，这样结果才不会太散。");
+          }else{
+            ans.also.push(i);
+          }
+        }
+      }
+
+      if(ans.also.length === 0) delete ans.also;
+      state.answers[state.q]=ans;
+      renderQuestion();
+    }
+    function prevQuestion(){
+      if(state.q===0){ show("tags"); return; }
+      state.q--; renderQuestion();
+    }
+    function nextQuestion(){
+      if(state.q===questions.length-1){ generateReport(); show("report"); return; }
+      state.q++; renderQuestion();
+    }
+    function clamp(v){return Math.max(0,Math.min(10,v));}
+    function addScore(base, score, weight){
+      Object.entries(score).forEach(([k,v])=>{ base[k]=(base[k]||0)+v*weight; });
+    }
+    function calcScores(){
+      const base={}; dims.forEach(d=>base[d]=3);
+      state.selectedTags.forEach(tag=>{
+        if(["考研中","竞赛人","实习中","毕设/论文中"].includes(tag)){base.G++;base.S++;}
+        if(["追星","二次元","音乐/Livehouse","电影党"].includes(tag)){base.E++;base.D++;}
+        if(["慢热","社恐","不爱主动","暗中观察"].includes(tag)) base.S++;
+        if(["喜欢分享日常","容易上头","喜欢稳定陪伴"].includes(tag)) base.R++;
+        if(["嘴硬心软","表面随缘"].includes(tag)) base.X++;
+        if(["旅游党","摄影"].includes(tag)) base.M++;
+      });
+      Object.entries(state.answers).forEach(([qi,ans])=>{
+        const q=questions[Number(qi)];
+        if(ans.main!==undefined) addScore(base, q.options[ans.main][1], 2);
+        const alsoList = Array.isArray(ans.also) ? ans.also : (ans.also !== undefined ? [ans.also] : []);
+        alsoList.forEach(ai => addScore(base, q.options[ai][1], 1));
+      });
+      Object.keys(base).forEach(k=>base[k]=clamp(base[k]));
+      return base;
+    }
+    function getResult(scores){
+      const rel=["R","S","G","W","E","A","C","P"].map(k=>({k,v:scores[k]||0})).sort((a,b)=>b.v-a.v);
+      const deep=["M","L","K","D","X","N"].map(k=>({k,v:scores[k]||0})).sort((a,b)=>b.v-a.v);
+      const map={
+        R:["高回应需求型小狗","你在关系里比较在意态度是否稳定。你不是要对方时时刻刻围着你转，而是希望重要的人能给你清楚回应。"],
+        S:["独处充电型刺猬","你不是不需要亲密，只是不喜欢关系推进得太快。你需要一定空间来确认自己是否真的舒服。"],
+        G:["成长共振型山羊","你容易被有目标感、做事认真、有成长性的关系吸引。你希望关系不是互相消耗，而是彼此托举。"],
+        W:["稳定陪伴型小熊","你更看重一段关系能不能让人安心。比起忽冷忽热的新鲜感，你更喜欢稳定、清楚、能一起过日子的相处。"],
+        E:["新鲜体验型狐狸","你需要关系里有一点活力和变化。你容易被有趣的人、新鲜的体验、意想不到的细节打动。"],
+        A:["直接表达型海豚","你更喜欢有话说开，不喜欢猜来猜去。你在关系里更希望彼此能直接表达需求和边界。"],
+        C:["清楚沟通型海豚","你不太喜欢长期悬着的问题。比起互相试探，你更希望把误会放到桌面上慢慢说清。"],
+        P:["自然推进型狐狸","你不排斥心动和靠近。只要感觉对了，你愿意让关系自然往前走。"]
+      };
+      const top=rel[0].k, second=rel[1].k;
+      return {
+        name: map[top][0],
+        desc: map[top][1],
+        pair: `${label[top]} × ${label[second]}`,
+        deepText: deep.slice(0,3).map(x=>`${label[x.k]} ${x.v}`).join(" / ")
+      };
+    }
+
+    function relationshipAdvice(scores){
+      const high = k => (scores[k] || 0) >= 7;
+      const low = k => (scores[k] || 0) <= 4;
+      let suitable = [];
+      let avoid = [];
+      let how = [];
+
+      if(high("R")){
+        suitable.push("表达稳定、忙时会提前说明、不会忽冷忽热的人");
+        avoid.push("长期失联、态度飘忽、让你反复猜的人");
+        how.push("和对方提前约定：忙可以，但最好简单说明状态和回来时间。");
+      }
+      if(high("S")){
+        suitable.push("尊重边界、允许你慢慢靠近、不强推关系的人");
+        avoid.push("高压追问、刚认识就要求高频陪伴的人");
+        how.push("你需要独处时，最好留一句说明：我不是不在意，只是需要整理一下。");
+      }
+      if(high("G")){
+        suitable.push("有基本规划、愿意一起变好、尊重彼此目标的人");
+        avoid.push("长期没有方向、把成长需求理解成压力的人");
+        how.push("早期可以聊聊近期目标，但不要把关系聊成考核。");
+      }
+      if(high("W")){
+        suitable.push("认真稳定、愿意经营日常、关系目标清楚的人");
+        avoid.push("只享受暧昧、不愿意给关系稳定感的人");
+        how.push("你适合从规律聊天和稳定见面慢慢建立信任。");
+      }
+      if(high("E")){
+        suitable.push("有趣、愿意一起体验新东西、不把生活过得太沉闷的人");
+        avoid.push("完全排斥变化、过早把关系固定成单一模式的人");
+        how.push("可以把第一次聊天设计成分享各自最近想体验的一件事。");
+      }
+      if(high("A") || high("C")){
+        suitable.push("愿意把话说清楚、不靠猜测维持关系的人");
+        avoid.push("一有问题就长期沉默、拒绝任何解释的人");
+        how.push("有分歧时，适合用具体问题开头，而不是上来判断对错。");
+      }
+      if(high("M") || high("N") || high("L") || high("X")){
+        suitable.push("尊重复杂感受、愿意进入深一点交流、不嘲笑你“想太多”的人");
+        avoid.push("只追求浅层热闹、把深度表达当成矫情的人");
+        how.push("不要只找兴趣一样的人，更要找愿意理解你为什么被这些体验打动的人。");
+      }
+      if(high("K")){
+        suitable.push("愿意共同完成事情、重视配合和默契的人");
+        how.push("比起只聊天，你可能更适合和对方一起做一件小事来建立连接。");
+      }
+      if(low("P")){
+        suitable.push("不急着定义关系、愿意先从自然了解开始的人");
+        avoid.push("刚开始就要求快速表态、快速绑定的人");
+      }else if(high("P")){
+        suitable.push("关系目标明确、愿意自然推进的人");
+        avoid.push("长期不定义关系、让关系一直悬着的人");
+      }
+
+      // dedupe and limit
+      const uniq = arr => [...new Set(arr)].slice(0,5);
+      suitable = uniq(suitable);
+      avoid = uniq(avoid);
+      how = uniq(how);
+
+      if(suitable.length === 0) suitable = ["节奏稳定、表达真诚、愿意慢慢了解你的人"];
+      if(avoid.length === 0) avoid = ["让你长期不舒服、需要你压低自己底色去适应的人"];
+      if(how.length === 0) how = ["先把自己的节奏说清楚，再判断对方是否愿意理解。"];
+
+      return {suitable, avoid, how};
+    }
+
+    const archetypes = {
+      R: { short:"小狗", name:"高回应需求型小狗", need:"稳定回应、明确态度、被放在心上", give:"热情、分享欲、真诚投入" },
+      S: { short:"刺猬", name:"独处充电型刺猬", need:"边界、空间、低压力靠近", give:"稳定后很认真、不轻易消耗关系" },
+      G: { short:"山羊", name:"成长共振型山羊", need:"目标感、共同成长、彼此托举", give:"规划感、行动力、长期建设" },
+      W: { short:"小熊", name:"稳定陪伴型小熊", need:"踏实、日常陪伴、长期确定感", give:"温和、稳定、愿意经营" },
+      E: { short:"狐狸", name:"新鲜体验型狐狸", need:"有趣、新鲜感、生活流动性", give:"活力、体验感、打破沉闷" },
+      A: { short:"海豚", name:"直接表达型海豚", need:"清楚沟通、少猜测、直接反馈", give:"坦诚、推进、把话说开" },
+      C: { short:"海豚", name:"清楚沟通型海豚", need:"问题能被说清楚，关系不悬着", give:"复盘能力、解决问题的意愿" },
+      P: { short:"狐狸", name:"自然推进型狐狸", need:"心动感、顺势靠近、别拖太久", give:"主动、热烈、推进关系" }
+    };
+
+    function primaryType(scores){
+      return ["R","S","G","W","E","A","C","P"]
+        .map(k=>({k,v:scores[k]||0}))
+        .sort((a,b)=>b.v-a.v)[0].k;
+    }
+
+    function compatibilityCards(scores){
+      const top = primaryType(scores);
+      const high = k => (scores[k] || 0) >= 7;
+      const cardsByType = {
+        R: [
+          {type:"W", degree:92, title:"最稳适配", reason:"小熊的稳定陪伴能接住小狗的回应需求，小狗的热情也会让小熊感到被需要。", risk:"风险是小狗容易要即时确认，小熊可能表达慢。", advice:"你要的不是秒回，而是稳定态度。可以把“忙前说一声”讲清楚。"},
+          {type:"A", degree:86, title:"沟通顺滑", reason:"海豚愿意把话说清楚，能减少你反复猜的消耗。", risk:"海豚太直接时，你可能觉得被刺到。", advice:"把情绪翻译成具体需求，而不是用试探确认对方在不在意。"},
+          {type:"G", degree:78, title:"认真建设", reason:"山羊有目标感，关系里更愿意规划和负责。", risk:"对方忙起来可能让你觉得被冷落。", advice:"提前约定固定联系时间，比临时索取回应更有效。"},
+          {type:"S", degree:58, title:"有吸引但要慢", reason:"刺猬的边界感可能让你觉得神秘和稳定。", risk:"你的追问会让对方退开，对方的退开会让你更不安。", advice:"这组不是不能配，但必须约定“暂停后什么时候回来聊”。"}
+        ],
+        S: [
+          {type:"W", degree:90, title:"低压力稳定", reason:"小熊不会强行推进关系，能给刺猬足够安全感。", risk:"小熊也需要确定感，如果你长期不说明，TA 会受伤。", advice:"需要空间时给一句解释和回来时间，别直接消失。"},
+          {type:"S", degree:82, title:"边界同频", reason:"两个刺猬都尊重空间，不容易互相压迫。", risk:"两个人都不主动，可能慢慢断联。", advice:"约定一个轻量固定联系点，比如每天一句近况。"},
+          {type:"G", degree:76, title:"互相尊重目标", reason:"山羊能理解你有自己的节奏和安排。", risk:"如果山羊太推动，你会感觉被改造。", advice:"提前说清楚：我愿意成长，但不喜欢被催着变成别人。"},
+          {type:"R", degree:56, title:"需要规则保护", reason:"小狗的热情能温暖你，但也可能让你有压力。", risk:"一个要回应，一个要空间，容易形成追逃。", advice:"这组需要明确聊天频率和冷静机制，不适合全靠感觉。"}
+        ],
+        G: [
+          {type:"G", degree:91, title:"共同成长", reason:"两个山羊都重视目标和长期建设，容易形成并肩感。", risk:"关系可能变成互相考核。", advice:"除了目标，也要保留轻松、无用但快乐的相处时间。"},
+          {type:"W", degree:87, title:"长期建设", reason:"小熊给稳定，山羊给方向，适合认真关系。", risk:"山羊可能嫌小熊不够冲，小熊可能觉得山羊太紧。", advice:"把“成长”定义成共同建设，而不是单方面要求对方上进。"},
+          {type:"A", degree:82, title:"行动沟通", reason:"海豚能直接沟通，山羊能落实计划，效率高。", risk:"都太理性时，情绪可能没人接。", advice:"遇到问题别只复盘对错，也要问感受。"},
+          {type:"E", degree:68, title:"补充活力", reason:"狐狸能给山羊带来新鲜体验，让关系不只剩目标。", risk:"山羊觉得狐狸飘，狐狸觉得山羊卷。", advice:"把体验也当作一种成长，而不是浪费时间。"}
+        ],
+        W: [
+          {type:"R", degree:92, title:"稳定回应", reason:"小狗的热情让小熊感到被需要，小熊的稳定让小狗安心。", risk:"小熊如果表达太慢，小狗会焦虑。", advice:"稳定不等于沉默，偶尔直接表达会让关系更顺。"},
+          {type:"W", degree:88, title:"踏实过日子", reason:"两个小熊都重视长期、日常和陪伴，关系容易安定。", risk:"可能少一点新鲜感。", advice:"定期安排一点新体验，别让稳定变成无聊。"},
+          {type:"S", degree:84, title:"温和边界", reason:"刺猬需要空间，小熊能给低压力陪伴。", risk:"小熊会想确认，刺猬会想退开。", advice:"用固定节奏建立信任，不要逼问，也不要消失。"},
+          {type:"G", degree:80, title:"现实建设", reason:"山羊有方向，小熊有耐心，适合长期规划。", risk:"成长压力和稳定需求要平衡。", advice:"把生活规划聊具体，别用“你要不要上进”这种评价语言。"}
+        ],
+        E: [
+          {type:"E", degree:88, title:"快乐同频", reason:"两个狐狸都喜欢新鲜体验，容易快速有火花。", risk:"热得快也可能冷得快。", advice:"除了体验，也要建立一点稳定联系。"},
+          {type:"A", degree:84, title:"热烈推进", reason:"海豚表达直接，狐狸反应灵动，前期不容易尬。", risk:"可能推进太快，后期稳定不足。", advice:"心动之外，第三天后聊聊关系目标。"},
+          {type:"W", degree:75, title:"稳定补位", reason:"小熊能让狐狸的关系不至于太飘。", risk:"狐狸嫌小熊闷，小熊嫌狐狸不定。", advice:"把新鲜感安排进稳定节奏里，比如固定探索日。"},
+          {type:"G", degree:70, title:"体验变成长", reason:"山羊能把狐狸的体验欲转成计划和作品。", risk:"山羊太计划化会削弱狐狸的自由感。", advice:"让计划留白，别把每次体验都变成任务。"}
+        ],
+        A: [
+          {type:"R", degree:88, title:"少猜测", reason:"小狗需要回应，海豚愿意表达，沟通成本低。", risk:"海豚太直，小狗太敏感，容易语气误伤。", advice:"直接表达时加一句安抚，效果会好很多。"},
+          {type:"G", degree:84, title:"高效建设", reason:"山羊重行动，海豚重沟通，适合一起解决问题。", risk:"容易把关系变成项目。", advice:"沟通不只为了解决问题，也要表达在乎。"},
+          {type:"W", degree:80, title:"清楚稳定", reason:"小熊给稳定，海豚给清晰，关系不容易悬着。", risk:"海豚可能嫌小熊慢，小熊可能嫌海豚急。", advice:"把节奏说清楚，而不是催对方按你的速度来。"},
+          {type:"S", degree:64, title:"需要降压", reason:"刺猬欣赏清楚的人，但不喜欢被追问。", risk:"你越想说清楚，对方越想先退开。", advice:"给对方冷静时间，但约定回来聊。"}
+        ],
+        C: [
+          {type:"W", degree:84, title:"稳中能谈", reason:"小熊愿意经营，清楚沟通型能把问题讲开。", risk:"小熊可能怕冲突，你可能急着解决。", advice:"先确认感受，再谈方案。"},
+          {type:"A", degree:82, title:"沟通同频", reason:"你们都不喜欢猜，适合开诚布公。", risk:"容易太硬，缺少柔软。", advice:"把“我想解决问题”说成“我想把我们放好”。"},
+          {type:"R", degree:80, title:"回应清楚", reason:"你能给高回应者明确解释，减少误会。", risk:"对方要情绪，你给道理，可能接不住。", advice:"先回应情绪，再解释逻辑。"},
+          {type:"S", degree:62, title:"有规则可配", reason:"刺猬不是不能沟通，只是需要冷静。", risk:"你想当下说，对方想晚点说。", advice:"用“暂停但不消失”的规则保护关系。"}
+        ],
+        P: [
+          {type:"E", degree:86, title:"快速有火花", reason:"狐狸的新鲜感和你的推进速度容易形成心动。", risk:"开始快，稳定慢。", advice:"别只看前两天火花，七天后再看是否愿意持续。"},
+          {type:"R", degree:82, title:"热情回应", reason:"小狗愿意回应你的靠近，关系不容易冷场。", risk:"双方都上头时，容易过快绑定。", advice:"热情之外，确认边界和真实关系目标。"},
+          {type:"A", degree:80, title:"清楚推进", reason:"海豚能把关系说清楚，不拖泥带水。", risk:"太快定义可能压缩了解时间。", advice:"推进可以，但别跳过了解。"},
+          {type:"S", degree:52, title:"吸引但慢热", reason:"刺猬的慢热可能让你更想靠近。", risk:"你越推进，TA 越后退。", advice:"这组需要你放慢速度，用稳定代替追击。"}
+        ]
+      };
+      return cardsByType[top] || cardsByType.W;
+    }
+
+    function selfSuggestions(scores){
+      const top = primaryType(scores);
+      const common = {
+        R: ["把“你是不是不在意我”改成“你忙之前说一声，我会安心很多”。", "你需要回应没有错，但尽量少用试探来确认爱意。", "适合找态度稳定的人，不适合长期追着一个忽冷忽热的人跑。"],
+        S: ["你需要空间没有错，但退开前最好说明原因和回来时间。", "别让“我需要冷静”变成对方感受到的“我被丢下”。", "适合找尊重边界的人，也要给对方最基本的确定感。"],
+        G: ["你重视成长没有错，但别把伴侣变成你的项目。", "把“上进”翻译成具体生活方式，不要用社会标准直接评价人。", "适合找愿意建设生活的人，不一定非要找和你一样卷的人。"],
+        W: ["你要稳定没有错，但稳定也需要表达，不是默默承担。", "别只看对方会不会陪你，也要看关系有没有生命力。", "适合找认真经营的人，但也可以允许关系有一点新鲜感。"],
+        E: ["你要新鲜感没有错，但别把稳定误会成无聊。", "心动来得快时，可以慢一点确认对方是否真的适合长期相处。", "适合找愿意一起体验的人，也要找能一起收住节奏的人。"],
+        A: ["直接表达很好，但表达前可以先放一句安抚。", "不是所有人都能马上接住强沟通，给对方一点反应时间。", "适合找愿意说清楚的人，但别把慢热的人直接判成不真诚。"],
+        C: ["你想解决问题没有错，但关系里有时先接情绪，再讲道理。", "把复盘变成共同理解，不要变成审判现场。", "适合找愿意沟通的人，也要接受别人需要一点冷静时间。"],
+        P: ["你推进关系的能力很强，但别跳过观察期。", "心动不是问题，问题是还没了解就开始绑定。", "适合找回应明确的人，但也要尊重慢热者的节奏。"]
+      };
+      return common[top] || common.W;
+    }
+    function generateReport(){
+      state.scores=calcScores();
+      state.result=getResult(state.scores);
+      document.getElementById("resultName").innerText=state.result.name;
+      document.getElementById("resultPair").innerHTML=`<span class="chip">${state.result.pair}</span>`;
+      document.getElementById("resultDesc").innerText=state.result.desc;
+      document.getElementById("selectedTagsView").innerHTML=state.selectedTags.map(t=>`<span class="chip" style="background:white;color:#5e5751;border:1px solid var(--line)">${t}</span>`).join("");
+      document.getElementById("deepText").innerText=state.result.deepText;
+      const advice = relationshipAdvice(state.scores);
+      document.getElementById("suitableText").innerText = advice.suitable.join("；");
+      document.getElementById("avoidText").innerText = advice.avoid.join("；");
+      document.getElementById("howText").innerText = advice.how.join("；");
+
+      const compat = compatibilityCards(state.scores);
+      document.getElementById("compatCards").innerHTML = compat.map(card => {
+        const t = archetypes[card.type];
+        return `<div style="background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px">
+            <b>${card.title}｜${t.name}</b>
+            <span style="background:var(--dark);color:white;border-radius:999px;padding:4px 9px;font-size:12px">${card.degree}%</span>
+          </div>
+          <p style="margin:6px 0;color:var(--muted);line-height:1.7"><b style="color:var(--ink)">合适感：</b>${card.reason}</p>
+          <p style="margin:6px 0;color:var(--muted);line-height:1.7"><b style="color:var(--ink)">风险点：</b>${card.risk}</p>
+          <p style="margin:6px 0;color:var(--muted);line-height:1.7"><b style="color:var(--ink)">建议：</b>${card.advice}</p>
+        </div>`;
+      }).join("");
+
+      const suggestions = selfSuggestions(state.scores);
+      document.getElementById("selfAdvice").innerText = suggestions.join("；");
+
+      document.getElementById("scoreGrid").innerHTML = ["R","S","P","C","G","W","E","A"].map(k=>`
+        <div class="score">
+          <div class="score-top"><span>${label[k]}</span><span>${state.scores[k]}/10</span></div>
+          <div class="progress"><div class="bar" style="width:${state.scores[k]*10}%"></div></div>
+        </div>`).join("");
+    }
+    function finishSelf(){ state.finalMode="self"; renderFinal(); show("final"); }
+    function showConsent(){ renderPublic(); show("consent"); }
+    function renderPublic(){
+      document.getElementById("publicGrid").innerHTML = publicOptions.map(item=>`
+        <button class="public-item ${state.publicFields.includes(item) ? "active" : ""}" onclick="togglePublic('${item}')">
+          <span>${item}</span><span>${state.publicFields.includes(item) ? "✓" : "隐藏"}</span>
+        </button>
+      `).join("");
+      document.getElementById("publicPreview").innerText =
+        `${state.result.name}；关键词：${state.result.pair}；适合低压力靠近、稳定表达、尊重边界的人。关系画像已生成；深度底色：${state.publicFields.includes("深度底色摘要") ? state.result.deepText : "已隐藏"}。`;
+    }
+    function togglePublic(item){
+      if(state.publicFields.includes(item)) state.publicFields=state.publicFields.filter(x=>x!==item);
+      else state.publicFields.push(item);
+      renderPublic();
+    }
+    function finishMatch(){ state.finalMode="match"; renderFinal(); show("final"); }
+    function renderFinal(){
+      const match = state.finalMode==="match";
+      document.getElementById("finalBadge").innerText = match ? "✓ 已进入匹配池" : "✓ 仅查看报告";
+      document.getElementById("finalTitle").innerText = match ? "你已经准备好进入七天同频计划。" : "你的底色报告已生成。";
+      document.getElementById("finalText").innerText = match
+        ? "下一步可以由后台根据硬条件和底色参数生成匹配。匹配前仍可退出，匹配后双方会收到双人匹配卡和第一天话题。"
+        : "你没有进入匹配池，结果只用于自我了解。后续也可以重新选择加入匹配。";
+    }
+    renderTags();
+  </script>
+</body>
+</html>
