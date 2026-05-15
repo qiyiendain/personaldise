@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SBTI 社交底色测试 Demo</title>
+  <style>
+    :root{
+      --bg:#f6f1e9;
+      --card:#fffdf9;
+      --ink:#1f1c18;
+      --muted:#756f68;
+      --line:#e5ddd2;
+      --dark:#1f1c18;
+      --soft:#f1ebe2;
+      --accent:#8b2f2f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, #f4dfc7 0, transparent 32%),
+        linear-gradient(180deg,#fbf7f0,#f2ece3);
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:16px}
+    .brand small{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+    .brand h1{margin:0;font-size:28px;letter-spacing:-.03em}
+    .btn{
+      border:0;border-radius:999px;padding:12px 20px;background:var(--dark);color:white;
+      font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+    .btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .card{
+      background:rgba(255,253,249,.9);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:26px;
+      box-shadow:0 8px 28px rgba(40,30,20,.06);
+      backdrop-filter: blur(8px);
+    }
+    .hero h2{font-size:48px;line-height:1.05;margin:14px 0 16px;letter-spacing:-.05em}
+    .hero p{font-size:18px;line-height:1.8;color:var(--muted);max-width:720px}
+    .badge{display:inline-flex;background:var(--soft);border-radius:999px;padding:8px 12px;color:#655e56;font-size:14px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+    .feature{background:#f6f1e9;border-radius:20px;padding:18px}
+    .feature b{display:block;margin-bottom:6px}
+    .feature span{font-size:13px;color:var(--muted);line-height:1.5}
+    .preview{background:var(--dark);color:#fff;border-radius:28px;padding:24px;margin-top:12px}
+    .preview small{color:#cfc8bf}
+    .preview h3{font-size:24px;margin:22px 0 12px}
+    .preview p{color:#d6d0c8;line-height:1.7}
+    .hidden{display:none!important}
+    .section-title{color:var(--muted);font-size:14px;font-weight:600;margin-bottom:8px}
+    .page-title{font-size:32px;margin:0 0 8px;letter-spacing:-.04em}
+    .sub{color:var(--muted);line-height:1.7;margin:0 0 20px}
+    .tag-group{margin:22px 0}
+    .tag-group h3{font-size:15px;color:var(--muted);margin:0 0 10px}
+    .tags{display:flex;flex-wrap:wrap;gap:9px}
+    .pill{
+      border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;
+      cursor:pointer;color:#5e5751;font-size:14px;transition:.16s
+    }
+    .pill:hover{border-color:#999}
+    .pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+    .pill.disabled{opacity:.4;cursor:not-allowed}
+    .nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+    .progress{height:8px;background:#eee6dc;border-radius:999px;overflow:hidden;margin-bottom:22px}
+    .bar{height:100%;background:var(--dark);width:0;transition:.25s}
+    .qbox{background:#f6f1e9;border-radius:24px;padding:22px;margin-bottom:16px}
+    .qbox h2{margin:6px 0 8px;font-size:26px;line-height:1.3}
+    .qbox p{margin:0;color:var(--muted)}
+    .option{
+      border:1px solid var(--line);background:white;border-radius:20px;padding:16px;margin:10px 0;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+    }
+    .option.main{background:var(--dark);color:white;border-color:var(--dark)}
+    .option.also{background:#f7f3ed;border-color:#b5aa9d}
+    .opt-left{display:flex;gap:12px;align-items:flex-start;line-height:1.6}
+    .letter{
+      min-width:28px;height:28px;border-radius:50%;background:#f0e9df;color:#766d63;
+      display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px
+    }
+    .main .letter{background:white;color:var(--dark)}
+    .mini-btn{
+      border:0;border-radius:999px;padding:7px 11px;background:#f0e9df;color:#5e5751;cursor:pointer;white-space:nowrap
+    }
+    .main .mini-btn{background:white;color:var(--dark)}
+    .also .mini-btn.selected, .mini-btn.selected{background:var(--dark);color:#fff}
+    .report-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px}
+    .dark-card{background:var(--dark);color:white;border-radius:28px;padding:24px}
+    .dark-card small{color:#ccc4bb}
+    .dark-card h2{font-size:32px;margin:8px 0 10px}
+    .dark-card p{color:#d6d0c8;line-height:1.75}
+    .chip{display:inline-block;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.1);font-size:13px;margin:2px}
+    .soft{background:#f6f1e9;border-radius:24px;padding:20px;margin-top:14px}
+    .soft h3{margin:0 0 10px}
+    .soft p{color:var(--muted);line-height:1.7;margin:0}
+    .score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .score{background:#f6f1e9;border-radius:18px;padding:14px}
+    .score-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+    .choice-card{
+      display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;
+      border-radius:20px;padding:18px;margin:10px 0;cursor:pointer
+    }
+    .choice-card.dark{background:var(--dark);color:white;border-color:var(--dark)}
+    .choice-card b{display:block;margin-bottom:5px}
+    .choice-card span{font-size:14px;color:var(--muted);line-height:1.5}
+    .choice-card.dark span{color:#d6d0c8}
+    .public-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .public-item{
+      border:1px solid var(--line);background:white;border-radius:18px;padding:15px;
+      cursor:pointer;display:flex;justify-content:space-between;gap:10px
+    }
+    .public-item.active{background:var(--dark);color:white;border-color:var(--dark)}
+    @media (max-width:850px){
+      .grid,.report-grid{grid-template-columns:1fr}
+      .features,.score-grid,.public-grid{grid-template-columns:1fr}
+      .hero h2{font-size:38px}
+      header{align-items:flex-start;flex-direction:column}
+      .option{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <small>底色｜校园关系适配实验室</small>
+        <h1>SBTI 社交底色测试</h1>
+      </div>
+      <button class="btn secondary" onclick="resetAll()">重新开始</button>
+    </header>
+
+    <main id="home" class="screen">
+      <div class="grid">
+        <section class="card hero">
+          <span class="badge">✨ 让七天 CP 不再完全随机</span>
+          <h2>测测你的恋爱出厂设置。</h2>
+          <p>这不是心理测评，也不评价谁好谁坏。你可以只拿走自己的底色报告；只有你主动同意后，系统才会把整理后的摘要放入匹配池。</p>
+          <div class="features">
+            <div class="feature"><b>三阶段</b><span>标签引流、底层翻译、关系适配。</span></div>
+            <div class="feature"><b>双出口</b><span>只看报告，或主动进入匹配。</span></div>
+            <div class="feature"><b>可控公开</b><span>原始答案默认不展示。</span></div>
+          </div>
+          <button class="btn" onclick="show('tags')">开始测试 →</button>
+        </section>
+        <section class="card">
+          <div class="section-title">结果预览</div>
+          <div class="preview">
+            <small>你的 SBTI</small>
+            <h3>独处充电型刺猬 × 慢热观察型猫头鹰</h3>
+            <p>你不是不想靠近，只是不喜欢被关系推着走。适合低压力、稳定表达、尊重边界的人。</p>
+          </div>
+          <div class="soft">
+            <h3>双人匹配卡会显示什么？</h3>
+            <p>只显示双方同频点、可能差异和今日话题，不显示原始答案和开放题原文。</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="tags" class="screen hidden">
+      <section class="card">
+        <div class="section-title">第一阶段｜身份碎片层</div>
+        <h2 class="page-title">先选 3-10 个最近像你的标签</h2>
+        <p class="sub">标签不会直接判定好坏，只会被系统翻译成更容易被理解的关系状态。建议选 3-10 个，选多了也可以取消。</p>
+        <div id="tagContainer"></div>
+        <div class="nav">
+          <button class="btn secondary" onclick="show('home')">← 返回</button>
+          <button id="tagNext" class="btn" onclick="startTest()" disabled>进入底层翻译 →</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="test" class="screen hidden">
+      <section class="card">
+        <div class="section-title"><span id="qStage"></span>｜<span id="qCount"></span></div>
+        <div class="progress"><div id="progressBar" class="bar"></div></div>
+        <div class="qbox">
+          <div class="section-title" id="qTitle"></div>
+          <h2 id="qText"></h2>
+          <p>请选择一个“最像我”，还可以选择 0-2 个“也有点像我”。</p>
+        </div>
+        <div id="options"></div>
+        <div class="nav">
+          <button class="btn secondary" onclick="prevQuestion()">← 上一步</button>
+          <button id="qNext" class="btn" onclick="nextQuestion()" disabled>下一题 →</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="report" class="screen hidden">
+      <div class="report-grid">
+        <section class="card">
+          <div class="section-title">你的关系底色卡</div>
+          <div class="dark-card">
+            <small>你的 SBTI</small>
+            <h2 id="resultName"></h2>
+            <div id="resultPair"></div>
+            <p id="resultDesc"></p>
+          </div>
+          <div class="soft">
+            <h3>你的身份碎片</h3>
+            <div id="selectedTagsView"></div>
+          </div>
+          <div class="soft">
+            <h3>深度底色摘要</h3>
+            <p id="deepText"></p>
+            <p style="margin-top:10px">你更适合能尊重复杂感受、愿意共同体验世界、不会把你的深度表达当成负担的人。</p>
+          </div>
+          <div class="soft">
+            <h3>适合你的关系画像</h3>
+            <p id="suitableText"></p>
+          </div>
+          <div class="soft">
+            <h3>容易消耗你的关系</h3>
+            <p id="avoidText"></p>
+          </div>
+          <div class="soft">
+            <h3>更容易开始的相处方式</h3>
+            <p id="howText"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">匹配参数预览</div>
+          <div id="scoreGrid" class="score-grid"></div>
+          <div class="soft">
+            <h3>🔒 双出口确认</h3>
+            <p>测试是给自己的，匹配需要二次同意。你的原始答案不会展示给任何人。</p>
+            <button class="choice-card" onclick="finishSelf()">
+              <b>只查看我的底色报告</b>
+              <span>不进入匹配池，可以保存结果后离开。</span>
+            </button>
+            <button class="choice-card dark" onclick="showConsent()">
+              <b>加入本期同频匹配</b>
+              <span>选择公开范围后，进入七天同频计划。</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="consent" class="screen hidden">
+      <section class="card">
+        <div class="section-title">匹配前确认</div>
+        <h2 class="page-title">选择你愿意公开的内容</h2>
+        <p class="sub">原始答案、开放题原文、联系方式默认不公开。匹配对象只会看到你主动允许展示的摘要。</p>
+        <div id="publicGrid" class="public-grid"></div>
+        <div class="soft">
+          <h3>用于匹配的公开摘要预览</h3>
+          <p id="publicPreview"></p>
+        </div>
+        <div class="nav">
+          <button class="btn secondary" onclick="show('report')">← 返回报告</button>
+          <button class="btn" onclick="finishMatch()">确认进入匹配 →</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="final" class="screen hidden">
+      <div class="grid">
+        <section class="card">
+          <span class="badge" id="finalBadge"></span>
+          <h2 class="page-title" id="finalTitle" style="margin-top:14px"></h2>
+          <p class="sub" id="finalText"></p>
+          <div class="soft">
+            <h3>你的底色一句话</h3>
+            <p>你不是被一个标签概括的人，而是更适合被慢慢读懂的人。底色不分好坏，表达方式可以被优化。</p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="section-title">双人匹配卡预览</div>
+          <div class="soft">
+            <h3>七天同频计划｜你们的匹配卡</h3>
+            <p><b>你们的同频点：</b>你们都不太喜欢强推关系，更适合从舒服的聊天和稳定的日常开始靠近。</p>
+            <p><b>可能需要注意：</b>A 更需要及时回应，B 更需要独处空间。建议提前约定聊天频率，不要用“秒回”判断在不在意。</p>
+            <p><b>今日话题：</b>你觉得一段关系里，最让你安心的细节是什么？</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const identityGroups = [
+      { title:"当前状态", tags:["考研中","竞赛人","实习中","课很多","夜猫子","最近有点累","想搞钱","毕设/论文中"] },
+      { title:"兴趣圈层", tags:["追星","游戏党","二次元","健身","摄影","音乐/Livehouse","电影党","旅游党","小说/网文"] },
+      { title:"社交状态", tags:["慢热","话痨","社恐","熟人面前疯","不爱主动","回消息看心情","喜欢分享日常","不喜欢被打扰"] },
+      { title:"关系态度", tags:["想认真恋爱","先从朋友做起","不想太快确定关系","恋爱经验少","容易上头","慢慢观察","不喜欢暧昧拉扯","很看重边界","喜欢稳定陪伴","更喜欢自由空间"] },
+      { title:"搞怪自嘲", tags:["宿舍躺平人","恋爱电量不足","嘴硬心软","表面随缘","暗中观察","精神状态良好但不多","间歇性上进","长期性想躺"] }
+    ];
+    const dims = ["R","S","P","C","G","W","E","A","M","L","K","D","X","N"];
+    const label = {R:"回应需求",S:"空间需求",P:"推进速度",C:"冲突沟通",G:"成长驱动",W:"稳定陪伴",E:"新鲜体验",A:"表达主动",M:"宏大体验",L:"层次结构",K:"共鸣协作",D:"日常细节",X:"自我反思",N:"生命意义"};
+    const questions = [
+      {stage:"底层翻译", title:"忙碌阶段的关系", text:"如果你最近处在一个很忙的阶段，你更希望对方怎么理解你？", options:[
+        ["我可能没法高频聊天，但希望对方相信我不是冷淡",{S:2,W:1}],["我希望对方能提醒我休息，给我一点稳定陪伴",{R:1,W:2}],["我需要对方别打乱我的节奏，轻松相处就好",{S:2}],["如果关系很重要，我也愿意挤出固定时间",{W:1,A:1,R:1}]
+      ]},
+      {stage:"底层翻译", title:"重要兴趣", text:"如果你有一个别人不一定理解、但对你很重要的兴趣，你更希望伴侣？", options:[
+        ["不一定参与，但至少尊重",{S:1,W:1}],["愿意听我分享一点，我会很开心",{R:1,A:1}],["最好能一起参与，这样更有共同话题",{E:2,W:1,K:1}],["各玩各的就好，不用互相进入圈子",{S:2}]
+      ]},
+      {stage:"底层翻译", title:"靠近速度", text:"你更舒服的靠近方式是？", options:[
+        ["聊得来就自然推进，不用想太多",{P:2,E:1}],["先稳定聊一段时间，再慢慢靠近",{W:1,P:-1}],["先做朋友，确认舒服后再说",{S:1,W:1}],["如果对方太快推进，我会下意识后退",{S:2,P:-1}]
+      ]},
+      {stage:"底层翻译", title:"稳定和成长", text:"你更希望未来几年的生活状态是？", options:[
+        ["慢慢变好，但不想把自己逼太紧",{W:1,G:1}],["稳定舒服最重要，别总被比较推着走",{W:2,S:1}],["要有清楚目标，不然会焦虑",{G:2}],["看阶段，有时候冲一冲，有时候躺一躺",{E:1,S:1}]
+      ]},
+      {stage:"关系适配", title:"心动入口", text:"你对一个人产生兴趣，通常最先来自？", options:[
+        ["外形和气质让我想了解",{E:1}],["说话方式让我觉得舒服",{W:1}],["做事状态让我欣赏",{G:1}],["某个细节让我觉得被触动",{R:1,D:1}]
+      ]},
+      {stage:"关系适配", title:"消息没回", text:"你在意的人一整天没怎么回你，只在晚上说“今天有点累”。你更接近？", options:[
+        ["可以理解，但希望下次提前说一声",{R:2}],["会有点失落，但不太想表现出来",{R:1,A:-1}],["会直接问清楚，是忙还是不想聊",{R:2,C:1,A:1}],["基本没事，我也不喜欢一直报备",{S:2}]
+      ]},
+      {stage:"关系适配", title:"有点不愉快", text:"两个人有点矛盾，你更舒服的方式是？", options:[
+        ["当下说清楚，不想拖",{C:2,A:1}],["先冷静一下，晚点再谈",{S:1,C:-1}],["先缓和气氛，再慢慢解释",{W:1,C:1}],["看对方态度，再决定怎么回应",{R:1,A:-1}]
+      ]},
+      {stage:"关系适配", title:"关系像什么", text:"你更希望一段关系像哪一种？", options:[
+        ["一起变好，彼此推动",{G:2}],["相处放松，彼此安放",{S:1,W:1}],["保持新鲜，一起体验生活",{E:2}],["稳定陪伴，把日子过踏实",{W:2}]
+      ]},
+      {stage:"深度底色", title:"活着有点真实", text:"哪种瞬间更容易让你觉得“活着有点真实”？", options:[
+        ["在巨大自然面前，突然感觉自己很渺小",{M:2,N:1}],["和一群人配合完成一件事，节奏刚好对上",{K:2}],["一个复杂作品慢慢展开，最后形成完整结构",{L:2,X:1}],["某个日常细节突然击中你，让你安静很久",{D:2,X:1}]
+      ]},
+      {stage:"深度底色", title:"被打动的原因", text:"你被一个作品或景象打动时，最常见的原因是？", options:[
+        ["它让我感到世界很大，人不只是困在眼前的小事里",{M:1,N:2}],["它让我感到某种情绪终于被说出来了",{R:1,X:1}],["它的结构、层次、推进让我觉得很完整",{L:2}],["它让我想起某个人、某段关系或某个具体时刻",{D:1,W:1}]
+      ]},
+      {stage:"深度底色", title:"共鸣是什么意思", text:"你说“想和一个人共鸣”时，更接近哪种意思？", options:[
+        ["对方能理解我没说出口的复杂感受",{X:2,R:1}],["我们一起做一件事时，节奏能自然对上",{K:2}],["我们能一起看见某件事背后的意义",{N:2,L:1}],["即使不说很多话，也能感到彼此在同一个频率",{W:1,K:1}]
+      ]}
+    ];
+    const publicOptions = ["关系底色名称","三个关键词","关系目标","兴趣标签","聊天节奏","深度底色摘要","七天互动意愿"];
+    let state = {
+      selectedTags: [], q: 0, answers: {}, scores:{}, result:null,
+      publicFields:["关系底色名称","三个关键词","关系目标","七天互动意愿"], finalMode:"self"
+    };
+
+    function show(id){
+      document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function resetAll(){
+      state = {selectedTags: [], q:0, answers:{}, scores:{}, result:null, publicFields:["关系底色名称","三个关键词","关系目标","七天互动意愿"], finalMode:"self"};
+      renderTags(); show("home");
+    }
+    function renderTags(){
+      const box = document.getElementById("tagContainer");
+      box.innerHTML = identityGroups.map(g => `
+        <div class="tag-group">
+          <h3>${g.title}</h3>
+          <div class="tags">
+            ${g.tags.map(t => `<button class="pill ${state.selectedTags.includes(t) ? "active" : ""} ${false ? "disabled" : ""}" onclick="toggleTag('${t}')">${t}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("tagNext").disabled = state.selectedTags.length < 3;
+    }
+    function toggleTag(tag){
+      if(state.selectedTags.includes(tag)) state.selectedTags = state.selectedTags.filter(t=>t!==tag);
+      else if(state.selectedTags.length<10) state.selectedTags.push(tag);
+      renderTags();
+    }
+    function startTest(){ state.q=0; renderQuestion(); show("test"); }
+    function renderQuestion(){
+      const q = questions[state.q];
+      const ans = state.answers[state.q] || {};
+      document.getElementById("qStage").innerText = q.stage;
+      document.getElementById("qCount").innerText = `${state.q+1}/${questions.length}`;
+      document.getElementById("progressBar").style.width = `${Math.round(((state.q+1)/questions.length)*100)}%`;
+      document.getElementById("qTitle").innerText = q.title;
+      document.getElementById("qText").innerText = q.text;
+      document.getElementById("options").innerHTML = q.options.map((o,i)=>{
+        const text=o[0];
+        const alsoList = Array.isArray(ans.also) ? ans.also : (ans.also !== undefined ? [ans.also] : []);
+        const cls = ans.main===i ? "main" : alsoList.includes(i) ? "also" : "";
+        return `<div class="option ${cls}">
+          <div class="opt-left"><div class="letter">${String.fromCharCode(65+i)}</div><div>${text}</div></div>
+          <div>
+            <button class="mini-btn ${ans.main===i ? "selected" : ""}" onclick="choose(${i},'main')">最像我</button>
+            <button class="mini-btn ${alsoList.includes(i) ? "selected" : ""}" onclick="choose(${i},'also')">也像我</button>
+          </div>
+        </div>`;
+      }).join("");
+      document.getElementById("qNext").disabled = ans.main === undefined;
+      document.getElementById("qNext").innerText = state.q === questions.length-1 ? "生成报告 →" : "下一题 →";
+    }
+    function choose(i,type){
+      const ans = state.answers[state.q] || {};
+      ans.also = Array.isArray(ans.also) ? ans.also : (ans.also !== undefined ? [ans.also] : []);
+
+      if(type==="main"){
+        ans.main = ans.main===i ? undefined : i;
+        ans.also = ans.also.filter(x => x !== i);
+      }else{
+        if(ans.main===i) ans.main = undefined;
+        if(ans.also.includes(i)){
+          ans.also = ans.also.filter(x => x !== i);
+        }else{
+          if(ans.also.length >= 2){
+            alert("“也像我”最多选 2 个，这样结果才不会太散。");
+          }else{
+            ans.also.push(i);
+          }
+        }
+      }
+
+      if(ans.also.length === 0) delete ans.also;
+      state.answers[state.q]=ans;
+      renderQuestion();
+    }
+    function prevQuestion(){
+      if(state.q===0){ show("tags"); return; }
+      state.q--; renderQuestion();
+    }
+    function nextQuestion(){
+      if(state.q===questions.length-1){ generateReport(); show("report"); return; }
+      state.q++; renderQuestion();
+    }
+    function clamp(v){return Math.max(0,Math.min(10,v));}
+    function addScore(base, score, weight){
+      Object.entries(score).forEach(([k,v])=>{ base[k]=(base[k]||0)+v*weight; });
+    }
+    function calcScores(){
+      const base={}; dims.forEach(d=>base[d]=3);
+      state.selectedTags.forEach(tag=>{
+        if(["考研中","竞赛人","实习中","毕设/论文中"].includes(tag)){base.G++;base.S++;}
+        if(["追星","二次元","音乐/Livehouse","电影党"].includes(tag)){base.E++;base.D++;}
+        if(["慢热","社恐","不爱主动","暗中观察"].includes(tag)) base.S++;
+        if(["喜欢分享日常","容易上头","喜欢稳定陪伴"].includes(tag)) base.R++;
+        if(["嘴硬心软","表面随缘"].includes(tag)) base.X++;
+        if(["旅游党","摄影"].includes(tag)) base.M++;
+      });
+      Object.entries(state.answers).forEach(([qi,ans])=>{
+        const q=questions[Number(qi)];
+        if(ans.main!==undefined) addScore(base, q.options[ans.main][1], 2);
+        const alsoList = Array.isArray(ans.also) ? ans.also : (ans.also !== undefined ? [ans.also] : []);
+        alsoList.forEach(ai => addScore(base, q.options[ai][1], 1));
+      });
+      Object.keys(base).forEach(k=>base[k]=clamp(base[k]));
+      return base;
+    }
+    function getResult(scores){
+      const rel=["R","S","G","W","E","A","C","P"].map(k=>({k,v:scores[k]||0})).sort((a,b)=>b.v-a.v);
+      const deep=["M","L","K","D","X","N"].map(k=>({k,v:scores[k]||0})).sort((a,b)=>b.v-a.v);
+      const map={
+        R:["高回应需求型小狗","你在关系里比较在意态度是否稳定。你不是要对方时时刻刻围着你转，而是希望重要的人能给你清楚回应。"],
+        S:["独处充电型刺猬","你不是不需要亲密，只是不喜欢关系推进得太快。你需要一定空间来确认自己是否真的舒服。"],
+        G:["成长共振型山羊","你容易被有目标感、做事认真、有成长性的关系吸引。你希望关系不是互相消耗，而是彼此托举。"],
+        W:["稳定陪伴型小熊","你更看重一段关系能不能让人安心。比起忽冷忽热的新鲜感，你更喜欢稳定、清楚、能一起过日子的相处。"],
+        E:["新鲜体验型狐狸","你需要关系里有一点活力和变化。你容易被有趣的人、新鲜的体验、意想不到的细节打动。"],
+        A:["直接表达型海豚","你更喜欢有话说开，不喜欢猜来猜去。你在关系里更希望彼此能直接表达需求和边界。"],
+        C:["清楚沟通型海豚","你不太喜欢长期悬着的问题。比起互相试探，你更希望把误会放到桌面上慢慢说清。"],
+        P:["自然推进型狐狸","你不排斥心动和靠近。只要感觉对了，你愿意让关系自然往前走。"]
+      };
+      const top=rel[0].k, second=rel[1].k;
+      return {
+        name: map[top][0],
+        desc: map[top][1],
+        pair: `${label[top]} × ${label[second]}`,
+        deepText: deep.slice(0,3).map(x=>`${label[x.k]} ${x.v}`).join(" / ")
+      };
+    }
+
+    function relationshipAdvice(scores){
+      const high = k => (scores[k] || 0) >= 7;
+      const low = k => (scores[k] || 0) <= 4;
+      let suitable = [];
+      let avoid = [];
+      let how = [];
+
+      if(high("R")){
+        suitable.push("表达稳定、忙时会提前说明、不会忽冷忽热的人");
+        avoid.push("长期失联、态度飘忽、让你反复猜的人");
+        how.push("和对方提前约定：忙可以，但最好简单说明状态和回来时间。");
+      }
+      if(high("S")){
+        suitable.push("尊重边界、允许你慢慢靠近、不强推关系的人");
+        avoid.push("高压追问、刚认识就要求高频陪伴的人");
+        how.push("你需要独处时，最好留一句说明：我不是不在意，只是需要整理一下。");
+      }
+      if(high("G")){
+        suitable.push("有基本规划、愿意一起变好、尊重彼此目标的人");
+        avoid.push("长期没有方向、把成长需求理解成压力的人");
+        how.push("早期可以聊聊近期目标，但不要把关系聊成考核。");
+      }
+      if(high("W")){
+        suitable.push("认真稳定、愿意经营日常、关系目标清楚的人");
+        avoid.push("只享受暧昧、不愿意给关系稳定感的人");
+        how.push("你适合从规律聊天和稳定见面慢慢建立信任。");
+      }
+      if(high("E")){
+        suitable.push("有趣、愿意一起体验新东西、不把生活过得太沉闷的人");
+        avoid.push("完全排斥变化、过早把关系固定成单一模式的人");
+        how.push("可以把第一次聊天设计成分享各自最近想体验的一件事。");
+      }
+      if(high("A") || high("C")){
+        suitable.push("愿意把话说清楚、不靠猜测维持关系的人");
+        avoid.push("一有问题就长期沉默、拒绝任何解释的人");
+        how.push("有分歧时，适合用具体问题开头，而不是上来判断对错。");
+      }
+      if(high("M") || high("N") || high("L") || high("X")){
+        suitable.push("尊重复杂感受、愿意进入深一点交流、不嘲笑你“想太多”的人");
+        avoid.push("只追求浅层热闹、把深度表达当成矫情的人");
+        how.push("不要只找兴趣一样的人，更要找愿意理解你为什么被这些体验打动的人。");
+      }
+      if(high("K")){
+        suitable.push("愿意共同完成事情、重视配合和默契的人");
+        how.push("比起只聊天，你可能更适合和对方一起做一件小事来建立连接。");
+      }
+      if(low("P")){
+        suitable.push("不急着定义关系、愿意先从自然了解开始的人");
+        avoid.push("刚开始就要求快速表态、快速绑定的人");
+      }else if(high("P")){
+        suitable.push("关系目标明确、愿意自然推进的人");
+        avoid.push("长期不定义关系、让关系一直悬着的人");
+      }
+
+      // dedupe and limit
+      const uniq = arr => [...new Set(arr)].slice(0,5);
+      suitable = uniq(suitable);
+      avoid = uniq(avoid);
+      how = uniq(how);
+
+      if(suitable.length === 0) suitable = ["节奏稳定、表达真诚、愿意慢慢了解你的人"];
+      if(avoid.length === 0) avoid = ["让你长期不舒服、需要你压低自己底色去适应的人"];
+      if(how.length === 0) how = ["先把自己的节奏说清楚，再判断对方是否愿意理解。"];
+
+      return {suitable, avoid, how};
+    }
+    function generateReport(){
+      state.scores=calcScores();
+      state.result=getResult(state.scores);
+      document.getElementById("resultName").innerText=state.result.name;
+      document.getElementById("resultPair").innerHTML=`<span class="chip">${state.result.pair}</span>`;
+      document.getElementById("resultDesc").innerText=state.result.desc;
+      document.getElementById("selectedTagsView").innerHTML=state.selectedTags.map(t=>`<span class="chip" style="background:white;color:#5e5751;border:1px solid var(--line)">${t}</span>`).join("");
+      document.getElementById("deepText").innerText=state.result.deepText;
+      const advice = relationshipAdvice(state.scores);
+      document.getElementById("suitableText").innerText = advice.suitable.join("；");
+      document.getElementById("avoidText").innerText = advice.avoid.join("；");
+      document.getElementById("howText").innerText = advice.how.join("；");
+      document.getElementById("scoreGrid").innerHTML = ["R","S","P","C","G","W","E","A"].map(k=>`
+        <div class="score">
+          <div class="score-top"><span>${label[k]}</span><span>${state.scores[k]}/10</span></div>
+          <div class="progress"><div class="bar" style="width:${state.scores[k]*10}%"></div></div>
+        </div>`).join("");
+    }
+    function finishSelf(){ state.finalMode="self"; renderFinal(); show("final"); }
+    function showConsent(){ renderPublic(); show("consent"); }
+    function renderPublic(){
+      document.getElementById("publicGrid").innerHTML = publicOptions.map(item=>`
+        <button class="public-item ${state.publicFields.includes(item) ? "active" : ""}" onclick="togglePublic('${item}')">
+          <span>${item}</span><span>${state.publicFields.includes(item) ? "✓" : "隐藏"}</span>
+        </button>
+      `).join("");
+      document.getElementById("publicPreview").innerText =
+        `${state.result.name}；关键词：${state.result.pair}；适合低压力靠近、稳定表达、尊重边界的人。关系画像已生成；深度底色：${state.publicFields.includes("深度底色摘要") ? state.result.deepText : "已隐藏"}。`;
+    }
+    function togglePublic(item){
+      if(state.publicFields.includes(item)) state.publicFields=state.publicFields.filter(x=>x!==item);
+      else state.publicFields.push(item);
+      renderPublic();
+    }
+    function finishMatch(){ state.finalMode="match"; renderFinal(); show("final"); }
+    function renderFinal(){
+      const match = state.finalMode==="match";
+      document.getElementById("finalBadge").innerText = match ? "✓ 已进入匹配池" : "✓ 仅查看报告";
+      document.getElementById("finalTitle").innerText = match ? "你已经准备好进入七天同频计划。" : "你的底色报告已生成。";
+      document.getElementById("finalText").innerText = match
+        ? "下一步可以由后台根据硬条件和底色参数生成匹配。匹配前仍可退出，匹配后双方会收到双人匹配卡和第一天话题。"
+        : "你没有进入匹配池，结果只用于自我了解。后续也可以重新选择加入匹配。";
+    }
+    renderTags();
+  </script>
+</body>
+</html>
